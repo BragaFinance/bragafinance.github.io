@@ -686,6 +686,37 @@
       .stock-row > div:first-child span { white-space: normal !important; font-size: .72rem !important; line-height: 1.25; }
       .stock-price { font-size: .86rem !important; }
     }
+  
+    /* ── ZONAS DE PREÇO (Saldos → Muito caro) ── */
+    .zp { margin-top:1.4rem; background:var(--card); border:1px solid var(--border); border-radius:4px; padding:1.2rem 1.4rem; }
+    .zp-head { display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:.6rem; margin-bottom:1.1rem; }
+    .zp-title { font-size:.68rem; letter-spacing:.16em; text-transform:uppercase; color:var(--gold); }
+    .zp-sym { color:var(--white); margin-left:.2rem; }
+    .zp-badge { font-size:.74rem; font-weight:700; letter-spacing:.05em; padding:.35rem .8rem; border-radius:2px; border:1px solid var(--border); color:var(--muted); }
+    .zp-gauge { position:relative; display:grid; grid-template-columns:repeat(6,1fr); gap:2px; margin:.5rem 0 1.2rem; }
+    .zp-gauge span { font-size:.56rem; letter-spacing:.04em; text-transform:uppercase; text-align:center; padding:.45rem .1rem; color:#0b1220; font-weight:700; opacity:.5; transition:opacity .3s; }
+    .zp-gauge span.on { opacity:1; }
+    .zp-marker { position:absolute; top:-10px; width:0; height:0; border-left:6px solid transparent; border-right:6px solid transparent; border-top:8px solid var(--white); transform:translateX(-6px); transition:left .45s; }
+    .zp-canvas-wrap { position:relative; }
+    .zp-canvas { width:100%; display:block; }
+    .zp-tip { position:absolute; top:6px; left:64px; font-size:.64rem; background:rgba(15,21,32,.92); color:#fff; padding:.25rem .55rem; border-radius:2px; pointer-events:none; display:none; white-space:nowrap; }
+    .zp-ranges { display:grid; grid-template-columns:repeat(3,1fr); gap:.5rem; margin-top:1rem; }
+    .zp-range { border:1px solid var(--border); border-left-width:3px; padding:.45rem .65rem; font-size:.66rem; color:var(--muted); }
+    .zp-range b { display:block; font-size:.6rem; letter-spacing:.07em; text-transform:uppercase; }
+    .zp-range.on { background:rgba(255,255,255,.06); color:var(--white); }
+    .zp-msg { font-size:.7rem; color:var(--muted); margin-top:.8rem; line-height:1.7; }
+    .zp-retry { margin-left:.4rem; background:transparent; border:1px solid var(--gold); color:var(--gold); padding:.2rem .7rem; font-family:inherit; font-size:.66rem; cursor:pointer; border-radius:2px; }
+    .zp-note { font-size:.62rem; color:var(--muted); margin-top:.9rem; line-height:1.7; }
+    .zp-how { margin-top:.6rem; font-size:.66rem; color:var(--muted); }
+    .zp-how summary { cursor:pointer; color:var(--gold); }
+    .zp-how p { margin-top:.6rem; line-height:1.85; }
+    @media (max-width: 900px) {
+      .zp { padding:1rem .8rem; }
+      .zp-ranges { grid-template-columns:repeat(2,1fr); }
+      .zp-gauge span { font-size:.5rem; padding:.4rem 0; }
+      .zp-tip { left:8px; }
+    }
+    @media (max-width: 480px) { .zp-gauge span { font-size:.46rem; letter-spacing:0; } }
   </style>
   <script type="text/javascript" src="https://s3.tradingview.com/tv.js" defer></script>
 </head>
@@ -1125,6 +1156,22 @@
       <div id="tv-widget-container" style="height:100%;"></div>
     </div>
     <div style="font-size:.6rem;color:var(--muted);margin-top:.5rem;text-align:right">Gráficos: TradingView · Dados em tempo real</div>
+    <div class="zp" id="zp-crypto" data-kind="crypto">
+      <div class="zp-head">
+        <div class="zp-title">// Zonas de preço · <span class="zp-sym">BTC</span></div>
+        <div class="zp-badge">a carregar…</div>
+      </div>
+      <div class="zp-gauge"></div>
+      <div class="zp-canvas-wrap"><canvas class="zp-canvas" height="290"></canvas><div class="zp-tip"></div></div>
+      <div class="zp-ranges"></div>
+      <div class="zp-msg">Escolhe um activo nos separadores acima.</div>
+      <div class="zp-note">⚠️ Leitura estatística da posição do preço face à sua tendência — não é avaliação fundamental nem recomendação. Faz sempre a tua DYOR.</div>
+      <details class="zp-how"><summary>Como é calculado?</summary>
+        <p>Ajustamos uma linha de tendência (em escala logarítmica) aos preços diários dos últimos 12 meses e medimos a que distância dela está o preço actual, em desvios-padrão (σ).
+        <b>Saldos</b>: abaixo de −1,5σ · <b>Muito barato</b>: −1,5σ a −1σ · <b>Barato</b>: −1σ a −0,35σ · <b>Certo</b>: perto da tendência (±0,35σ) · <b>Caro</b>: +0,35σ a +1σ · <b>Muito caro</b>: acima de +1σ.</p>
+        <p>“Barato” quer dizer apenas <i>abaixo do habitual para este activo nos últimos 12 meses</i>. Um activo em “saldos” pode continuar a cair e um “muito caro” pode continuar a subir. Não considera lucros, notícias nem valor fundamental.</p>
+      </details>
+    </div>
   </div>
 
   <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
@@ -2187,6 +2234,22 @@
     <div style="border:1px solid var(--border);border-radius:4px;overflow:hidden;height:480px;">
       <div id="tv-stocks-container" style="height:100%;"></div>
     </div>
+    <div class="zp" id="zp-stock" data-kind="stock">
+      <div class="zp-head">
+        <div class="zp-title">// Zonas de preço · <span class="zp-sym">AAPL</span></div>
+        <div class="zp-badge">a carregar…</div>
+      </div>
+      <div class="zp-gauge"></div>
+      <div class="zp-canvas-wrap"><canvas class="zp-canvas" height="290"></canvas><div class="zp-tip"></div></div>
+      <div class="zp-ranges"></div>
+      <div class="zp-msg">Escolhe um activo nos separadores acima.</div>
+      <div class="zp-note">⚠️ Leitura estatística da posição do preço face à sua tendência — não é avaliação fundamental nem recomendação. Faz sempre a tua DYOR.</div>
+      <details class="zp-how"><summary>Como é calculado?</summary>
+        <p>Ajustamos uma linha de tendência (em escala logarítmica) aos preços diários dos últimos 12 meses e medimos a que distância dela está o preço actual, em desvios-padrão (σ).
+        <b>Saldos</b>: abaixo de −1,5σ · <b>Muito barato</b>: −1,5σ a −1σ · <b>Barato</b>: −1σ a −0,35σ · <b>Certo</b>: perto da tendência (±0,35σ) · <b>Caro</b>: +0,35σ a +1σ · <b>Muito caro</b>: acima de +1σ.</p>
+        <p>“Barato” quer dizer apenas <i>abaixo do habitual para este activo nos últimos 12 meses</i>. Um activo em “saldos” pode continuar a cair e um “muito caro” pode continuar a subir. Não considera lucros, notícias nem valor fundamental.</p>
+      </details>
+    </div>
   </div>
 
   <!-- ETF CHARTS -->
@@ -2213,6 +2276,22 @@
       <div id="tv-etf-container" style="height:100%;"></div>
     </div>
     <div style="font-size:.6rem;color:var(--muted);margin-top:.5rem;text-align:right">Gráficos: TradingView · Frame 1D · Dados em tempo real</div>
+    <div class="zp" id="zp-etf" data-kind="etf">
+      <div class="zp-head">
+        <div class="zp-title">// Zonas de preço · <span class="zp-sym">SPY</span></div>
+        <div class="zp-badge">a carregar…</div>
+      </div>
+      <div class="zp-gauge"></div>
+      <div class="zp-canvas-wrap"><canvas class="zp-canvas" height="290"></canvas><div class="zp-tip"></div></div>
+      <div class="zp-ranges"></div>
+      <div class="zp-msg">Escolhe um activo nos separadores acima.</div>
+      <div class="zp-note">⚠️ Leitura estatística da posição do preço face à sua tendência — não é avaliação fundamental nem recomendação. Faz sempre a tua DYOR.</div>
+      <details class="zp-how"><summary>Como é calculado?</summary>
+        <p>Ajustamos uma linha de tendência (em escala logarítmica) aos preços diários dos últimos 12 meses e medimos a que distância dela está o preço actual, em desvios-padrão (σ).
+        <b>Saldos</b>: abaixo de −1,5σ · <b>Muito barato</b>: −1,5σ a −1σ · <b>Barato</b>: −1σ a −0,35σ · <b>Certo</b>: perto da tendência (±0,35σ) · <b>Caro</b>: +0,35σ a +1σ · <b>Muito caro</b>: acima de +1σ.</p>
+        <p>“Barato” quer dizer apenas <i>abaixo do habitual para este activo nos últimos 12 meses</i>. Um activo em “saldos” pode continuar a cair e um “muito caro” pode continuar a subir. Não considera lucros, notícias nem valor fundamental.</p>
+      </details>
+    </div>
   </div>
 
   <script>
@@ -3453,7 +3532,7 @@ renderGloss();
 <!-- FOOTER -->
 <footer>
   <div class="footer-logo">BragaFinance</div>
-  <div class="footer-copy">© 2026 Braga Finance · Conteúdo educativo, não constitui aconselhamento financeiro.<span style="opacity:.45"> · v-E</span></div>
+  <div class="footer-copy">© 2026 Braga Finance · Conteúdo educativo, não constitui aconselhamento financeiro.<span style="opacity:.45"> · v-F</span></div>
   <div class="footer-links">
     <a href="https://t.me/+dm0Hug3qgcAzODA0" target="_blank">Telegram</a>
     <a href="https://discord.gg/HsgbC7AES4" target="_blank">Discord</a>
@@ -3994,5 +4073,252 @@ renderGloss();
 
 
 <script>(function(){var a=document.getElementById("qr-img"),b=document.getElementById("qr-modal-img");if(a&&b)b.src=a.src;})();</script>
+<script>
+(function (factory) {
+  if (typeof module === 'object' && module.exports) module.exports = factory(false);
+  else factory(true);
+})(function (isBrowser) {
+  'use strict';
+
+  // ───────── Zonas de preço (estatística, não avaliação fundamental) ─────────
+  // Ajusta uma tendência exponencial (recta em escala log) aos últimos 12 meses e mede,
+  // em desvios-padrão (σ), onde está o preço actual face a essa tendência.
+  const ZONES = [
+    { name: 'Saldos',       color: '#15803d' },
+    { name: 'Muito barato', color: '#22c55e' },
+    { name: 'Barato',       color: '#a3e635' },
+    { name: 'Certo',        color: '#facc15' },
+    { name: 'Caro',         color: '#fb923c' },
+    { name: 'Muito caro',   color: '#ef4444' }
+  ];
+  const EDGES = [-2.5, -1.5, -1.0, -0.35, 0.35, 1.0, 2.5];   // limites das 6 zonas, em σ
+
+  const pt = (n, d) => n.toFixed(d).replace('.', ',');
+  const fmtP = (n) => n >= 1000 ? '$' + n.toLocaleString('en-US', { maximumFractionDigits: 0 })
+                    : (n >= 1 ? '$' + n.toFixed(2) : '$' + n.toFixed(4));
+
+  function zoneOf(z) { let k = 0; for (let i = 1; i <= 5; i++) if (z >= EDGES[i]) k = i; return k; }
+
+  function zoneStats(points, perYear) {
+    const pts = (points || []).filter(p => p && isFinite(p[0]) && isFinite(p[1]) && p[1] > 0);
+    const n = pts.length;
+    if (n < 60) return null;
+    const y = pts.map(p => Math.log(p[1]));
+    let sx = 0, sy = 0, sxx = 0, sxy = 0;
+    for (let i = 0; i < n; i++) { sx += i; sy += y[i]; sxx += i * i; sxy += i * y[i]; }
+    const b = (n * sxy - sx * sy) / (n * sxx - sx * sx);
+    const a = (sy - b * sx) / n;
+    const fit = new Array(n); let ss = 0;
+    for (let i = 0; i < n; i++) { fit[i] = a + b * i; const r = y[i] - fit[i]; ss += r * r; }
+    const sigma = Math.sqrt(ss / n);
+    if (!(sigma > 1e-6)) return null;
+    const z = (y[n - 1] - fit[n - 1]) / sigma;
+    return { pts, n, y, fit, sigma, z, zi: zoneOf(z),
+             trend: Math.exp(b * perYear) - 1,                 // variação anual da tendência
+             pct: Math.exp(y[n - 1] - fit[n - 1]) - 1 };       // preço actual vs tendência
+  }
+
+  function zoneRanges(st) {
+    const f = st.fit[st.n - 1];
+    return ZONES.map((zn, k) => ({
+      lo: k === 0 ? null : Math.exp(f + EDGES[k] * st.sigma),
+      hi: k === 5 ? null : Math.exp(f + EDGES[k + 1] * st.sigma)
+    }));
+  }
+
+  const api = { ZONES, EDGES, zoneOf, zoneStats, zoneRanges, fmtP, pt };
+  if (!isBrowser) return api;
+  window.__zp = api;
+  
+  // ───────── Ligação à página ─────────
+  const CFG = { crypto: { perYear: 365, def: 'BTCUSDT' }, stock: { perYear: 252, def: 'AAPL' }, etf: { perYear: 252, def: 'SPY' } };
+  const CG = { BTC:'bitcoin', ETH:'ethereum', SOL:'solana', SUI:'sui', BNB:'binancecoin', AAVE:'aave', LINK:'chainlink', UNI:'uniswap', XMR:'monero', HYPE:'hyperliquid', ZEC:'zcash', DOT:'polkadot', XRP:'ripple', XAUUSD:'tether-gold' };
+  const MES = ['jan','fev','mar','abr','mai','jun','jul','ago','set','out','nov','dez'];
+  const sig = (ms) => (typeof AbortSignal !== 'undefined' && AbortSignal.timeout) ? AbortSignal.timeout(ms) : undefined;
+  const css = (v) => getComputedStyle(document.documentElement).getPropertyValue(v).trim() || '#999';
+  const labelOf = (kind, sym) => kind === 'crypto' ? (sym === 'XAUUSD' ? 'OURO' : sym.replace('USDT', '')) : sym;
+  const dstr = (ms) => { const d = new Date(ms); return d.getDate() + ' ' + MES[d.getMonth()] + ' ' + d.getFullYear(); };
+  const panels = {};
+  const err = (msg) => { const e = new Error(msg); e.userMsg = msg; return e; };
+
+  async function cgHistory(sym) {
+    const id = CG[sym.replace('USDT', '')] || CG[sym];
+    if (!id) throw err('Este activo não tem histórico disponível.');
+    let r;
+    try { r = await fetch('https://api.coingecko.com/api/v3/coins/' + id + '/market_chart?vs_currency=usd&days=365', { signal: sig(15000) }); }
+    catch (e) { throw err('Sem resposta da CoinGecko agora. '); }
+    if (r.status === 429) throw err('A CoinGecko limitou os pedidos — tenta daqui a 1 minuto. ');
+    if (!r.ok) throw err('Não foi possível obter o histórico (CoinGecko ' + r.status + '). ');
+    const j = await r.json();
+    return (j.prices || []).filter(p => p && p[1] > 0).map(p => [p[0], p[1]]);
+  }
+
+  async function yahooHistory(sym) {
+    const proxy = (typeof BF_PROXY !== 'undefined' && BF_PROXY) ? BF_PROXY.replace(/\/$/, '') : '';
+    if (proxy) {
+      try {
+        const r = await fetch(proxy + '/history?symbol=' + encodeURIComponent(sym), { signal: sig(15000) });
+        if (r.ok) { const j = await r.json(); if (j && j.points && j.points.length > 30) return j.points; }
+      } catch (e) {}
+    }
+    try {
+      const yurl = 'https://query1.finance.yahoo.com/v8/finance/chart/' + encodeURIComponent(sym) + '?interval=1d&range=1y';
+      const r = await fetch('https://api.allorigins.win/get?url=' + encodeURIComponent(yurl), { signal: sig(15000) });
+      if (!r.ok) throw 0;
+      const res = JSON.parse((await r.json()).contents).chart.result[0];
+      const cl = res.indicators.quote[0].close;
+      return res.timestamp.map((t, i) => [t * 1000, cl[i]]).filter(p => typeof p[1] === 'number' && p[1] > 0);
+    } catch (e) { throw err('Não foi possível obter o histórico agora (fonte gratuita instável). '); }
+  }
+
+  async function getHistory(kind, sym, force) {
+    const key = 'bf_hist_' + kind + '_' + sym; let cached = null;
+    try { cached = JSON.parse(localStorage.getItem(key) || 'null'); } catch (e) {}
+    if (cached && !force && Date.now() - cached.t < 6 * 3600e3) return { points: cached.p, savedAt: null };
+    try {
+      const points = kind === 'crypto' ? await cgHistory(sym) : await yahooHistory(sym);
+      try { localStorage.setItem(key, JSON.stringify({ t: Date.now(), p: points.map(p => [p[0], +p[1].toPrecision(6)]) })); } catch (e) {}
+      return { points, savedAt: null };
+    } catch (e) {
+      if (cached && cached.p) return { points: cached.p, savedAt: cached.t };
+      throw e;
+    }
+  }
+
+  function draw(P, hover) {
+    const st = P.st, c = P.canvas; if (!st) return;
+    const wrap = c.parentElement, W = Math.max(280, wrap.clientWidth), H = W < 520 ? 230 : 290, dpr = window.devicePixelRatio || 1;
+    if (c.width !== Math.round(W * dpr) || c.height !== Math.round(H * dpr)) { c.width = Math.round(W * dpr); c.height = Math.round(H * dpr); c.style.height = H + 'px'; }
+    const ctx = c.getContext('2d'); ctx.setTransform(dpr, 0, 0, dpr, 0, 0); ctx.clearRect(0, 0, W, H);
+    const padL = 58, padR = W >= 560 ? 92 : 10, padT = 10, padB = 24, pw = W - padL - padR, ph = H - padT - padB, n = st.n;
+    let lo = Infinity, hi = -Infinity;
+    for (let i = 0; i < n; i++) { lo = Math.min(lo, st.y[i], st.fit[i] + EDGES[1] * st.sigma); hi = Math.max(hi, st.y[i], st.fit[i] + EDGES[5] * st.sigma); }
+    const pad = (hi - lo) * 0.06; lo -= pad; hi += pad;
+    const X = (i) => padL + (i / (n - 1)) * pw, Y = (v) => padT + ((hi - v) / (hi - lo)) * ph;
+    const clampY = (y) => Math.max(padT, Math.min(padT + ph, y));
+    const muted = css('--muted'), white = css('--white');
+    ctx.save(); ctx.beginPath(); ctx.rect(padL, padT, pw, ph); ctx.clip();
+    for (let k = 0; k < 6; k++) {
+      ctx.beginPath();
+      for (let i = 0; i < n; i++) { const y = Y(st.fit[i] + EDGES[k + 1] * st.sigma); i ? ctx.lineTo(X(i), y) : ctx.moveTo(X(i), y); }
+      for (let i = n - 1; i >= 0; i--) ctx.lineTo(X(i), Y(st.fit[i] + EDGES[k] * st.sigma));
+      ctx.closePath(); ctx.globalAlpha = 0.30; ctx.fillStyle = ZONES[k].color; ctx.fill();
+    }
+    ctx.globalAlpha = 0.3; ctx.lineWidth = 0.8; ctx.strokeStyle = muted;
+    for (let k = 1; k <= 5; k++) { ctx.beginPath(); for (let i = 0; i < n; i++) { const y = Y(st.fit[i] + EDGES[k] * st.sigma); i ? ctx.lineTo(X(i), y) : ctx.moveTo(X(i), y); } ctx.stroke(); }
+    ctx.globalAlpha = 1; ctx.beginPath();
+    for (let i = 0; i < n; i++) { const x = X(i), y = Y(st.y[i]); i ? ctx.lineTo(x, y) : ctx.moveTo(x, y); }
+    ctx.strokeStyle = white; ctx.lineWidth = 1.7; ctx.lineJoin = 'round'; ctx.stroke(); ctx.restore();
+    ctx.font = '10px "DM Mono", monospace'; ctx.fillStyle = muted; ctx.textBaseline = 'middle'; ctx.textAlign = 'right';
+    for (let t = 0; t < 5; t++) { const v = lo + ((hi - lo) * t) / 4, y = Y(v); ctx.fillText(fmtP(Math.exp(v)), padL - 6, y); ctx.globalAlpha = 0.12; ctx.fillRect(padL, y, pw, 1); ctx.globalAlpha = 1; }
+    ctx.textAlign = 'center'; ctx.textBaseline = 'alphabetic';
+    let lastM = -1; const marks = [];
+    st.pts.forEach((p, i) => { const m = new Date(p[0]).getMonth(); if (m !== lastM) { lastM = m; marks.push(i); } });
+    const step = Math.max(1, Math.ceil(marks.length / (W < 520 ? 4 : 8)));
+    marks.forEach((i, j) => { if (j % step === 0 && i > 8) { const d = new Date(st.pts[i][0]); ctx.fillText(MES[d.getMonth()] + (d.getMonth() === 0 ? " '" + String(d.getFullYear()).slice(2) : ''), X(i), H - 7); } });
+    if (padR >= 80) {
+      ctx.textAlign = 'left'; ctx.textBaseline = 'middle'; ctx.font = 'bold 10px "DM Mono", monospace';
+      for (let k = 0; k < 6; k++) {
+        const y1 = clampY(Y(st.fit[n - 1] + EDGES[k] * st.sigma)), y2 = clampY(Y(st.fit[n - 1] + EDGES[k + 1] * st.sigma));
+        if (Math.abs(y1 - y2) < 8) continue;
+        ctx.fillStyle = ZONES[k].color; ctx.fillText(ZONES[k].name, W - padR + 8, (y1 + y2) / 2);
+      }
+    }
+    ctx.beginPath(); ctx.arc(X(n - 1), Y(st.y[n - 1]), 4.5, 0, 7); ctx.fillStyle = ZONES[st.zi].color; ctx.fill(); ctx.lineWidth = 1.5; ctx.strokeStyle = white; ctx.stroke();
+    if (hover !== null && hover !== undefined) {
+      const x = X(hover); ctx.beginPath(); ctx.moveTo(x, padT); ctx.lineTo(x, padT + ph); ctx.strokeStyle = white; ctx.globalAlpha = 0.4; ctx.lineWidth = 1; ctx.stroke(); ctx.globalAlpha = 1;
+      ctx.beginPath(); ctx.arc(x, Y(st.y[hover]), 3.5, 0, 7); ctx.fillStyle = white; ctx.fill();
+    }
+    P.geom = { padL, pw, n };
+  }
+
+  function render(P, st, savedAt) {
+    const zn = ZONES[st.zi];
+    const dist = Math.abs(st.pct * 100) < 1 ? 'em linha com a tendência' : pt(Math.abs(st.pct * 100), 0) + '% ' + (st.pct < 0 ? 'abaixo' : 'acima') + ' da tendência';
+    P.badge.textContent = zn.name.toUpperCase() + ' · ' + dist;
+    P.badge.style.cssText = 'color:' + zn.color + ';border-color:' + zn.color + ';background:' + zn.color + '1f';
+    const f = Math.max(0, Math.min(1, (st.z - EDGES[st.zi]) / (EDGES[st.zi + 1] - EDGES[st.zi])));
+    P.marker.style.left = ((st.zi + f) / 6 * 100) + '%'; P.marker.style.display = 'block';
+    P.gauge.querySelectorAll('span').forEach((s, i) => s.classList.toggle('on', i === st.zi));
+    const R = zoneRanges(st);
+    P.ranges.innerHTML = ZONES.map((z, k) => {
+      const r = R[k], txt = r.lo === null ? 'abaixo de ' + fmtP(r.hi) : (r.hi === null ? 'acima de ' + fmtP(r.lo) : fmtP(r.lo) + ' – ' + fmtP(r.hi));
+      return '<div class="zp-range' + (k === st.zi ? ' on' : '') + '" style="border-left-color:' + z.color + '"><b style="color:' + z.color + '">' + z.name + '</b>' + txt + '</div>';
+    }).join('');
+    P.canvas.style.display = 'block'; P.tip.style.display = 'none';
+    draw(P, null);
+    P.msg.textContent = 'Tendência dos últimos 12 meses: ' + (st.trend >= 0 ? '+' : '−') + pt(Math.abs(st.trend * 100), 0) + '% ao ano · variação típica à volta da tendência: ±' + pt((Math.exp(st.sigma) - 1) * 100, 0) + '%' + (savedAt ? ' · dados guardados de ' + dstr(savedAt) : '');
+  }
+
+  function showError(P, e) {
+    P.st = null; P.canvas.style.display = 'none'; P.tip.style.display = 'none'; P.ranges.innerHTML = ''; P.marker.style.display = 'none';
+    P.gauge.querySelectorAll('span').forEach(s => s.classList.remove('on'));
+    P.badge.textContent = 'sem dados'; P.badge.style.cssText = ''; P.msg.textContent = '';
+    const t = document.createElement('span'); t.textContent = (e && e.userMsg) ? e.userMsg : 'Não foi possível calcular as zonas agora. ';
+    const b = document.createElement('button'); b.className = 'zp-retry'; b.textContent = 'Tentar de novo'; b.onclick = () => load(P, true);
+    P.msg.appendChild(t); P.msg.appendChild(b);
+  }
+
+  async function load(P, force) {
+    const token = ++P.token, sym = P.symbol;
+    P.sym.textContent = labelOf(P.kind, sym); P.badge.textContent = 'a carregar…'; P.badge.style.cssText = ''; P.msg.textContent = 'A carregar histórico…';
+    try {
+      const h = await getHistory(P.kind, sym, force);
+      if (token !== P.token) return;
+      const st = zoneStats(h.points, CFG[P.kind].perYear);
+      if (!st) throw err('Não há histórico suficiente para calcular as zonas deste activo. ');
+      P.st = st; render(P, st, h.savedAt);
+    } catch (e) { if (token === P.token) showError(P, e); }
+  }
+
+  function request(kind, symbol) {
+    const P = panels[kind]; if (!P) return;
+    P.symbol = symbol; P.sym.textContent = labelOf(kind, symbol);
+    if (!P.visible) return;
+    clearTimeout(P.timer); P.timer = setTimeout(() => load(P, false), 350);
+  }
+
+  function wrapFn(name, kind) {
+    const orig = window[name]; if (typeof orig !== 'function') return;
+    window[name] = function (symbol) { const r = orig.apply(this, arguments); try { request(kind, symbol); } catch (e) {} return r; };
+  }
+
+  function init() {
+    document.querySelectorAll('.zp').forEach(el => {
+      const kind = el.dataset.kind, P = { kind, el, symbol: CFG[kind].def, token: 0, visible: false, st: null, timer: null, geom: null };
+      P.canvas = el.querySelector('.zp-canvas'); P.tip = el.querySelector('.zp-tip'); P.badge = el.querySelector('.zp-badge');
+      P.sym = el.querySelector('.zp-sym'); P.msg = el.querySelector('.zp-msg'); P.gauge = el.querySelector('.zp-gauge'); P.ranges = el.querySelector('.zp-ranges');
+      ZONES.forEach(zn => { const s = document.createElement('span'); s.textContent = zn.name; s.style.background = zn.color; P.gauge.appendChild(s); });
+      P.marker = document.createElement('i'); P.marker.className = 'zp-marker'; P.marker.style.display = 'none'; P.gauge.appendChild(P.marker);
+      const leave = () => { P.tip.style.display = 'none'; draw(P, null); };
+      const move = (ev) => {
+        if (!P.st || !P.geom) return;
+        const r = P.canvas.getBoundingClientRect(), px = (ev.touches ? ev.touches[0].clientX : ev.clientX) - r.left, g = P.geom;
+        const i = Math.round(((px - g.padL) / g.pw) * (g.n - 1));
+        if (i < 0 || i >= g.n) return leave();
+        draw(P, i);
+        const z = (P.st.y[i] - P.st.fit[i]) / P.st.sigma, zz = ZONES[zoneOf(z)];
+        P.tip.style.display = 'block';
+        P.tip.innerHTML = dstr(P.st.pts[i][0]) + ' · <b>' + fmtP(P.st.pts[i][1]) + '</b> · <span style="color:' + zz.color + '">' + zz.name + '</span>';
+      };
+      P.canvas.addEventListener('mousemove', move); P.canvas.addEventListener('mouseleave', leave);
+      P.canvas.addEventListener('touchmove', move, { passive: true }); P.canvas.addEventListener('touchend', leave);
+      P.sym.textContent = labelOf(kind, P.symbol); panels[kind] = P;
+    });
+    wrapFn('showChart', 'crypto'); wrapFn('showChartS', 'stock'); wrapFn('showChartE', 'etf');
+    const vis = (P) => { if (!P.visible) { P.visible = true; load(P, false); } };
+    if ('IntersectionObserver' in window) {
+      const io = new IntersectionObserver((es) => es.forEach(en => { if (en.isIntersecting) vis(panels[en.target.dataset.kind]); }), { rootMargin: '200px' });
+      Object.keys(panels).forEach(k => io.observe(panels[k].el));
+    } else Object.keys(panels).forEach(k => vis(panels[k]));
+    let rt; window.addEventListener('resize', () => { clearTimeout(rt); rt = setTimeout(() => Object.keys(panels).forEach(k => panels[k].st && draw(panels[k], null)), 200); });
+    new MutationObserver(() => Object.keys(panels).forEach(k => panels[k].st && draw(panels[k], null))).observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
+  }
+  init();
+
+  return api;
+});
+
+</script>
 </body>
 </html>

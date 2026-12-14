@@ -1181,10 +1181,10 @@
       <div class="zp-msg">Escolhe um activo nos separadores acima.</div>
       <div class="zp-note">⚠️ Leitura estatística da posição do preço face à sua tendência — não é avaliação fundamental nem recomendação. Faz sempre a tua DYOR.</div>
       <details class="zp-how"><summary>Como é calculado?</summary>
-        <p>Ajustamos uma linha de tendência (em escala logarítmica) aos preços diários dos últimos 12 meses e medimos a que distância dela está o preço actual, em desvios-padrão (σ).
-        <b>Saldos</b>: abaixo de −1,5σ · <b>Muito barato</b>: −1,5σ a −1σ · <b>Barato</b>: −1σ a −0,35σ · <b>Certo</b>: perto da tendência (±0,35σ) · <b>Caro</b>: +0,35σ a +1σ · <b>Muito caro</b>: acima de +1σ.</p>
-        <p>“Barato” quer dizer apenas <i>abaixo do habitual para este activo nos últimos 12 meses</i>. Um activo em “saldos” pode continuar a cair e um “muito caro” pode continuar a subir. Não considera lucros, notícias nem valor fundamental.</p>
-        <p><b>Médias móveis semanais:</b> média dos fechos semanais das últimas 50, 100, 200 e 300 semanas (cerca de 1, 2, 4 e 6 anos). São referências de tendência de longo prazo e só aparecem quando há histórico suficiente. Ouro: calculadas com o PAXG (ouro tokenizado).</p>
+        <p><b>Método principal — percentis de 5 anos.</b> Para cada semana dos últimos 5 anos medimos quantas vezes o preço estava acima ou abaixo de uma referência de longo prazo: a média das médias móveis de <b>200 e 300 semanas</b>. Os limites das zonas são os percentis dessa distribuição: <b>Saldos</b> abaixo do percentil 10 · <b>Muito barato</b> 10–20 · <b>Barato</b> 20–40 · <b>Certo</b> 40–60 · <b>Caro</b> 60–80 · <b>Muito caro</b> acima do percentil 80. Ou seja, “Saldos” é um preço (face à referência) que só se viu em cerca de 10% do tempo nos últimos 5 anos.</p>
+        <p><b>Se o histórico for curto.</b> A janela completa de 5 anos com as duas médias precisa de cerca de 11 anos de histórico semanal. Com 8 a 11 anos a janela encurta (no mínimo 2 anos) e o painel diz quantos anos usou. Com 6 a 8 anos usa-se só a média de 200 semanas. Com menos de 6 anos usa-se o método de 12 meses (preço face à tendência do último ano, em desvios-padrão) e o painel avisa que foi esse.</p>
+        <p>“Barato” quer dizer apenas <i>baixo face ao que este activo costuma valer em relação às suas médias longas</i> — não que seja um bom negócio. Um activo em “saldos” pode continuar a cair e um “muito caro” pode continuar a subir. Não considera lucros, notícias nem valor fundamental.</p>
+        <p><b>Médias móveis semanais:</b> média dos fechos semanais das últimas 50, 100, 200 e 300 semanas (cerca de 1, 2, 4 e 6 anos). A de 200 e a de 300 são a referência das zonas; as outras duas são só para consulta. Ouro: calculadas com o PAXG (ouro tokenizado).</p>
       </details>
     </div>
   </div>
@@ -2261,10 +2261,10 @@
       <div class="zp-msg">Escolhe um activo nos separadores acima.</div>
       <div class="zp-note">⚠️ Leitura estatística da posição do preço face à sua tendência — não é avaliação fundamental nem recomendação. Faz sempre a tua DYOR.</div>
       <details class="zp-how"><summary>Como é calculado?</summary>
-        <p>Ajustamos uma linha de tendência (em escala logarítmica) aos preços diários dos últimos 12 meses e medimos a que distância dela está o preço actual, em desvios-padrão (σ).
-        <b>Saldos</b>: abaixo de −1,5σ · <b>Muito barato</b>: −1,5σ a −1σ · <b>Barato</b>: −1σ a −0,35σ · <b>Certo</b>: perto da tendência (±0,35σ) · <b>Caro</b>: +0,35σ a +1σ · <b>Muito caro</b>: acima de +1σ.</p>
-        <p>“Barato” quer dizer apenas <i>abaixo do habitual para este activo nos últimos 12 meses</i>. Um activo em “saldos” pode continuar a cair e um “muito caro” pode continuar a subir. Não considera lucros, notícias nem valor fundamental.</p>
-        <p><b>Médias móveis semanais:</b> média dos fechos semanais das últimas 50, 100, 200 e 300 semanas (cerca de 1, 2, 4 e 6 anos). São referências de tendência de longo prazo e só aparecem quando há histórico suficiente. Ouro: calculadas com o PAXG (ouro tokenizado).</p>
+        <p><b>Método principal — percentis de 5 anos.</b> Para cada semana dos últimos 5 anos medimos quantas vezes o preço estava acima ou abaixo de uma referência de longo prazo: a média das médias móveis de <b>200 e 300 semanas</b>. Os limites das zonas são os percentis dessa distribuição: <b>Saldos</b> abaixo do percentil 10 · <b>Muito barato</b> 10–20 · <b>Barato</b> 20–40 · <b>Certo</b> 40–60 · <b>Caro</b> 60–80 · <b>Muito caro</b> acima do percentil 80. Ou seja, “Saldos” é um preço (face à referência) que só se viu em cerca de 10% do tempo nos últimos 5 anos.</p>
+        <p><b>Se o histórico for curto.</b> A janela completa de 5 anos com as duas médias precisa de cerca de 11 anos de histórico semanal. Com 8 a 11 anos a janela encurta (no mínimo 2 anos) e o painel diz quantos anos usou. Com 6 a 8 anos usa-se só a média de 200 semanas. Com menos de 6 anos usa-se o método de 12 meses (preço face à tendência do último ano, em desvios-padrão) e o painel avisa que foi esse.</p>
+        <p>“Barato” quer dizer apenas <i>baixo face ao que este activo costuma valer em relação às suas médias longas</i> — não que seja um bom negócio. Um activo em “saldos” pode continuar a cair e um “muito caro” pode continuar a subir. Não considera lucros, notícias nem valor fundamental.</p>
+        <p><b>Médias móveis semanais:</b> média dos fechos semanais das últimas 50, 100, 200 e 300 semanas (cerca de 1, 2, 4 e 6 anos). A de 200 e a de 300 são a referência das zonas; as outras duas são só para consulta. Ouro: calculadas com o PAXG (ouro tokenizado).</p>
       </details>
     </div>
   </div>
@@ -2305,10 +2305,10 @@
       <div class="zp-msg">Escolhe um activo nos separadores acima.</div>
       <div class="zp-note">⚠️ Leitura estatística da posição do preço face à sua tendência — não é avaliação fundamental nem recomendação. Faz sempre a tua DYOR.</div>
       <details class="zp-how"><summary>Como é calculado?</summary>
-        <p>Ajustamos uma linha de tendência (em escala logarítmica) aos preços diários dos últimos 12 meses e medimos a que distância dela está o preço actual, em desvios-padrão (σ).
-        <b>Saldos</b>: abaixo de −1,5σ · <b>Muito barato</b>: −1,5σ a −1σ · <b>Barato</b>: −1σ a −0,35σ · <b>Certo</b>: perto da tendência (±0,35σ) · <b>Caro</b>: +0,35σ a +1σ · <b>Muito caro</b>: acima de +1σ.</p>
-        <p>“Barato” quer dizer apenas <i>abaixo do habitual para este activo nos últimos 12 meses</i>. Um activo em “saldos” pode continuar a cair e um “muito caro” pode continuar a subir. Não considera lucros, notícias nem valor fundamental.</p>
-        <p><b>Médias móveis semanais:</b> média dos fechos semanais das últimas 50, 100, 200 e 300 semanas (cerca de 1, 2, 4 e 6 anos). São referências de tendência de longo prazo e só aparecem quando há histórico suficiente. Ouro: calculadas com o PAXG (ouro tokenizado).</p>
+        <p><b>Método principal — percentis de 5 anos.</b> Para cada semana dos últimos 5 anos medimos quantas vezes o preço estava acima ou abaixo de uma referência de longo prazo: a média das médias móveis de <b>200 e 300 semanas</b>. Os limites das zonas são os percentis dessa distribuição: <b>Saldos</b> abaixo do percentil 10 · <b>Muito barato</b> 10–20 · <b>Barato</b> 20–40 · <b>Certo</b> 40–60 · <b>Caro</b> 60–80 · <b>Muito caro</b> acima do percentil 80. Ou seja, “Saldos” é um preço (face à referência) que só se viu em cerca de 10% do tempo nos últimos 5 anos.</p>
+        <p><b>Se o histórico for curto.</b> A janela completa de 5 anos com as duas médias precisa de cerca de 11 anos de histórico semanal. Com 8 a 11 anos a janela encurta (no mínimo 2 anos) e o painel diz quantos anos usou. Com 6 a 8 anos usa-se só a média de 200 semanas. Com menos de 6 anos usa-se o método de 12 meses (preço face à tendência do último ano, em desvios-padrão) e o painel avisa que foi esse.</p>
+        <p>“Barato” quer dizer apenas <i>baixo face ao que este activo costuma valer em relação às suas médias longas</i> — não que seja um bom negócio. Um activo em “saldos” pode continuar a cair e um “muito caro” pode continuar a subir. Não considera lucros, notícias nem valor fundamental.</p>
+        <p><b>Médias móveis semanais:</b> média dos fechos semanais das últimas 50, 100, 200 e 300 semanas (cerca de 1, 2, 4 e 6 anos). A de 200 e a de 300 são a referência das zonas; as outras duas são só para consulta. Ouro: calculadas com o PAXG (ouro tokenizado).</p>
       </details>
     </div>
   </div>
@@ -3506,7 +3506,7 @@ renderGloss();
 <!-- FOOTER -->
 <footer>
   <div class="footer-logo">BragaFinance</div>
-  <div class="footer-copy">© 2026 Braga Finance · Conteúdo educativo, não constitui aconselhamento financeiro.<span style="opacity:.45"> · v-K</span></div>
+  <div class="footer-copy">© 2026 Braga Finance · Conteúdo educativo, não constitui aconselhamento financeiro.<span style="opacity:.45"> · v-M</span></div>
   <div class="footer-links">
     <a href="https://t.me/+dm0Hug3qgcAzODA0" target="_blank">Telegram</a>
     <a href="https://discord.gg/HsgbC7AES4" target="_blank">Discord</a>
@@ -4087,16 +4087,16 @@ renderGloss();
     const sigma = Math.sqrt(ss / n);
     if (!(sigma > 1e-6)) return null;
     const z = (y[n - 1] - fit[n - 1]) / sigma;
-    return { pts, n, y, fit, sigma, z, zi: zoneOf(z),
+    return { mode: 'sigma', pts, n, y, fit, sigma, z, zi: zoneOf(z), ledge: (k, i) => fit[i] + EDGES[k] * sigma,
              trend: Math.exp(b * perYear) - 1,                 // variação anual da tendência
              pct: Math.exp(y[n - 1] - fit[n - 1]) - 1 };       // preço actual vs tendência
   }
 
   function zoneRanges(st) {
-    const f = st.fit[st.n - 1];
+    const l = st.n - 1;
     return ZONES.map((zn, k) => ({
-      lo: k === 0 ? null : Math.exp(f + EDGES[k] * st.sigma),
-      hi: k === 5 ? null : Math.exp(f + EDGES[k + 1] * st.sigma)
+      lo: k === 0 ? null : Math.exp(st.ledge(k, l)),
+      hi: k === 5 ? null : Math.exp(st.ledge(k + 1, l))
     }));
   }
 
@@ -4146,10 +4146,47 @@ renderGloss();
     return out;
   }
 
-  const api = { ZONES, EDGES, zoneOf, zoneStats, zoneRanges, fmtP, pt, sma, weeklyMAs, alignMA, MA_WEEKS };
+
+  // ───────── Modelo de PERCENTIS DE 5 ANOS (preço face às médias de 200 e 300 semanas) ─────────
+  const PCTS = [0.10, 0.20, 0.40, 0.60, 0.80];     // limites das zonas: percentis 10, 20, 40, 60, 80
+  const WIN_WEEKS = 260, MIN_OBS = 104;            // janela de 5 anos; mínimo de 2 anos de observações
+
+  function quantile(sorted, p) {                   // percentil com interpolação linear
+    const pos = p * (sorted.length - 1), lo = Math.floor(pos), hi = Math.ceil(pos);
+    return sorted[lo] + (sorted[hi] - sorted[lo]) * (pos - lo);
+  }
+
+  // weekly = [[tempo_ms, fecho], ...] (barras semanais, a última = semana actual)
+  function pctModel(weekly, opts) {
+    const win = (opts && opts.win) || WIN_WEEKS, minObs = (opts && opts.minObs) || MIN_OBS;
+    const w = weeklyMAs(weekly), W = w.wk.length;
+    let S;
+    if (W - 299 >= minObs) S = [200, 300];         // há histórico para as duas médias
+    else if (W - 199 >= minObs) S = [200];         // só chega para a MA200
+    else return null;
+    const closes = w.wk.map(p => p[1]);
+    const lref = (t) => S.reduce((a, N) => a + Math.log(w.ma[N][t]), 0) / S.length;   // ln da referência (média geométrica das MAs)
+    const first = Math.max(Math.max.apply(null, S) - 1, W - win), n = W - first;
+    const refl = [], ratios = [];
+    for (let t = first; t < W; t++) { refl.push(lref(t)); ratios.push(Math.log(closes[t]) - refl[refl.length - 1]); }   // ln(preço ÷ referência)
+    const sorted = ratios.slice().sort((a, b) => a - b);
+    const q = PCTS.map(p => quantile(sorted, p));
+    const L = [q[0] - (q[1] - q[0]), q[0], q[1], q[2], q[3], q[4], q[4] + (q[4] - q[3])];   // 7 limites (os extremos extrapolados, só para desenhar)
+    const pts = w.wk.slice(first), y = pts.map(p => Math.log(p[1]));
+    const ledge = (k, i) => refl[i] + L[k];
+    let zi = 0; for (let k = 1; k <= 5; k++) if (y[n - 1] >= ledge(k, n - 1)) zi = k;
+    const today = ratios[n - 1]; let below = 0, eq = 0;
+    ratios.forEach(r => { if (r < today) below++; else if (r === today) eq++; });
+    return { mode: 'pct', pts, n, y, ledge, zi, S, first, win: n, years: n / 52,
+             pctile: (below + eq / 2) / n * 100, ref: Math.exp(refl[n - 1]), w };
+  }
+
+  function zoneAt(st, i) { let z = 0; for (let k = 1; k <= 5; k++) if (st.y[i] >= st.ledge(k, i)) z = k; return z; }
+
+  const api = { ZONES, EDGES, zoneOf, zoneStats, zoneRanges, fmtP, pt, sma, weeklyMAs, alignMA, MA_WEEKS, quantile, pctModel, zoneAt, PCTS };
   if (!isBrowser) return api;
   window.__zp = api;
-  
+
   // ───────── Ligação à página ─────────
   const CFG = { crypto: { perYear: 365, def: 'BTCUSDT' }, stock: { perYear: 252, def: 'AAPL' }, etf: { perYear: 252, def: 'SPY' } };
   const CG = { BTC:'bitcoin', ETH:'ethereum', SOL:'solana', SUI:'sui', BNB:'binancecoin', AAVE:'aave', LINK:'chainlink', UNI:'uniswap', XMR:'monero', HYPE:'hyperliquid', ZEC:'zcash', DOT:'polkadot', XRP:'ripple', XAUUSD:'tether-gold' };
@@ -4165,6 +4202,7 @@ renderGloss();
   const maDot = (w) => MA_COL[w] || 'var(--white)';
   const err = (msg) => { const e = new Error(msg); e.userMsg = msg; return e; };
 
+  // ── histórico diário (últimos 12 meses): só para o método de reserva ──
   async function cgHistory(sym) {
     const id = CG[sym.replace('USDT', '')] || CG[sym];
     if (!id) throw err('Este activo não tem histórico disponível.');
@@ -4177,8 +4215,14 @@ renderGloss();
     return (j.prices || []).filter(p => p && p[1] > 0).map(p => [p[0], p[1]]);
   }
 
+  function yahooPts(res) {
+    const cl = res.indicators.quote[0].close;
+    return res.timestamp.map((t, i) => [t * 1000, cl[i]]).filter(p => typeof p[1] === 'number' && p[1] > 0);
+  }
+  const proxyUrl = () => (typeof BF_PROXY !== 'undefined' && BF_PROXY) ? BF_PROXY.replace(/\/$/, '') : '';
+
   async function yahooHistory(sym) {
-    const proxy = (typeof BF_PROXY !== 'undefined' && BF_PROXY) ? BF_PROXY.replace(/\/$/, '') : '';
+    const proxy = proxyUrl();
     if (proxy) {
       try {
         const r = await fetch(proxy + '/history?symbol=' + encodeURIComponent(sym), { signal: sig(15000) });
@@ -4189,9 +4233,7 @@ renderGloss();
       const yurl = 'https://query1.finance.yahoo.com/v8/finance/chart/' + encodeURIComponent(sym) + '?interval=1d&range=1y';
       const r = await fetch('https://api.allorigins.win/get?url=' + encodeURIComponent(yurl), { signal: sig(15000) });
       if (!r.ok) throw 0;
-      const res = JSON.parse((await r.json()).contents).chart.result[0];
-      const cl = res.indicators.quote[0].close;
-      return res.timestamp.map((t, i) => [t * 1000, cl[i]]).filter(p => typeof p[1] === 'number' && p[1] > 0);
+      return yahooPts(JSON.parse((await r.json()).contents).chart.result[0]);
     } catch (e) { throw err('Não foi possível obter o histórico agora (fonte gratuita instável). '); }
   }
 
@@ -4209,6 +4251,7 @@ renderGloss();
     }
   }
 
+  // ── histórico SEMANAL longo (método principal: percentis de 5 anos + médias) ──
   async function binanceWeekly(sym) {
     const s = sym === 'XAUUSD' ? 'PAXGUSDT' : sym;                       // ouro: usa o PAXG (ouro tokenizado)
     for (const base of ['https://data-api.binance.vision', 'https://api.binance.com']) {
@@ -4219,34 +4262,29 @@ renderGloss();
         if (Array.isArray(j) && j.length > 10) return j.map(k => [k[0], +k[4]]).filter(p => p[1] > 0);
       } catch (e) {}
     }
-    throw err('Médias semanais indisponíveis para este activo (sem histórico longo nesta fonte). ');
-  }
-
-  function yahooPts(res) {
-    const cl = res.indicators.quote[0].close;
-    return res.timestamp.map((t, i) => [t * 1000, cl[i]]).filter(p => typeof p[1] === 'number' && p[1] > 0);
+    throw err('Histórico semanal indisponível para este activo (sem histórico longo nesta fonte). ');
   }
 
   async function yahooWeekly(sym) {
-    const proxy = (typeof BF_PROXY !== 'undefined' && BF_PROXY) ? BF_PROXY.replace(/\/$/, '') : '';
+    const proxy = proxyUrl();
     if (proxy) {
       try {
-        const r = await fetch(proxy + '/history?symbol=' + encodeURIComponent(sym) + '&range=10y', { signal: sig(15000) });
-        if (r.ok) { const j = await r.json(); if (j && j.points && j.points.length > 30) return j.points; }
+        const r = await fetch(proxy + '/history?symbol=' + encodeURIComponent(sym) + '&range=max', { signal: sig(20000) });
+        if (r.ok) { const j = await r.json(); if (j && j.points && j.points.length > 30) return j.points.slice(-800); }
       } catch (e) {}
     }
     try {
-      const yurl = 'https://query1.finance.yahoo.com/v8/finance/chart/' + encodeURIComponent(sym) + '?interval=1wk&range=10y';
-      const r = await fetch('https://api.allorigins.win/get?url=' + encodeURIComponent(yurl), { signal: sig(15000) });
+      const yurl = 'https://query1.finance.yahoo.com/v8/finance/chart/' + encodeURIComponent(sym) + '?interval=1wk&range=max';
+      const r = await fetch('https://api.allorigins.win/get?url=' + encodeURIComponent(yurl), { signal: sig(20000) });
       if (!r.ok) throw 0;
-      return yahooPts(JSON.parse((await r.json()).contents).chart.result[0]);
-    } catch (e) { throw err('Médias semanais indisponíveis agora (fonte gratuita instável). '); }
+      return yahooPts(JSON.parse((await r.json()).contents).chart.result[0]).slice(-800);
+    } catch (e) { throw err('Histórico semanal indisponível agora (fonte gratuita instável). '); }
   }
 
-  async function getWeekly(kind, sym) {
-    const key = 'bf_wk_' + kind + '_' + sym; let cached = null;
+  async function getWeekly(kind, sym, force) {
+    const key = 'bf_wk2_' + kind + '_' + sym; let cached = null;
     try { cached = JSON.parse(localStorage.getItem(key) || 'null'); } catch (e) {}
-    if (cached && Date.now() - cached.t < 12 * 3600e3) return cached.p;
+    if (cached && !force && Date.now() - cached.t < 12 * 3600e3) return cached.p;
     try {
       const pts = kind === 'crypto' ? await binanceWeekly(sym) : await yahooWeekly(sym);
       try { localStorage.setItem(key, JSON.stringify({ t: Date.now(), p: pts.map(p => [p[0], +p[1].toPrecision(6)]) })); } catch (e) {}
@@ -4254,6 +4292,7 @@ renderGloss();
     } catch (e) { if (cached && cached.p) return cached.p; throw e; }
   }
 
+  // ── legenda das médias semanais ──
   const maText = (P, w) => {
     const W = P.weekly;
     if (!W.avail[w]) return '<span class="zp-ma-off">indisponível — só há ' + W.wk.length + ' semanas de histórico</span>';
@@ -4266,7 +4305,10 @@ renderGloss();
     let html = '<div class="zp-ma-head">Médias móveis semanais (fecho semanal)</div>';
     if (!P.weekly) html += '<div class="zp-ma-note">A carregar médias…</div>';
     else if (P.weekly.error) html += '<div class="zp-ma-note">' + P.weekly.error + '</div>';
-    else html += '<div class="zp-ma-grid">' + MA_WEEKS.map(w => '<label class="zp-ma-item"><input type="checkbox" data-w="' + w + '"' + (maOn[w] && P.weekly.avail[w] ? ' checked' : '') + (P.weekly.avail[w] ? '' : ' disabled') + '><i style="background:' + maDot(w) + '"></i><span class="zp-ma-txt"><b>MA ' + w + ' sem.</b>' + maText(P, w) + '</span></label>').join('') + '</div>';
+    else html += '<div class="zp-ma-grid">' + MA_WEEKS.map(w => {
+      const inRef = P.st && P.st.mode === 'pct' && P.st.S.indexOf(w) >= 0;
+      return '<label class="zp-ma-item"><input type="checkbox" data-w="' + w + '"' + (maOn[w] && P.weekly.avail[w] ? ' checked' : '') + (P.weekly.avail[w] ? '' : ' disabled') + '><i style="background:' + maDot(w) + '"></i><span class="zp-ma-txt"><b>MA ' + w + ' sem.' + (inRef ? ' · referência das zonas' : '') + '</b>' + maText(P, w) + '</span></label>';
+    }).join('') + '</div>';
     box.innerHTML = html;
     box.querySelectorAll('input[data-w]').forEach(cb => {
       cb.onchange = () => { maOn[+cb.dataset.w] = cb.checked; try { localStorage.setItem('bf_ma_on', JSON.stringify(maOn)); } catch (e) {} syncMA(); };
@@ -4281,22 +4323,19 @@ renderGloss();
     });
   }
 
-  async function loadWeekly(P, token, sym) {
-    P.weekly = null; P.maLines = {}; buildMA(P);
-    try {
-      const wk = await getWeekly(P.kind, sym);
-      if (token !== P.token) return;
-      P.weekly = weeklyMAs(wk);
-      if (P.weekly.wk.length < 20) throw err('Médias semanais indisponíveis (histórico insuficiente). ');
-      const times = P.st.pts.map(p => p[0]);
-      MA_WEEKS.forEach(w => { if (P.weekly.avail[w]) P.maLines[w] = alignMA(P.weekly.wk, P.weekly.ma[w], times); });
-    } catch (e) {
-      if (token !== P.token) return;
-      P.weekly = { error: (e && e.userMsg) || 'Médias semanais indisponíveis agora. ' };
-    }
-    buildMA(P); if (P.st) draw(P, null);
+  // guarda as médias (semanais) e prepara as linhas para o gráfico, em qualquer dos dois métodos
+  function setWeekly(P, wkPts, wkErr, pm) {
+    P.maLines = {};
+    if (!wkPts) { P.weekly = { error: (wkErr && wkErr.userMsg) || 'Médias semanais indisponíveis agora. ' }; buildMA(P); return; }
+    const w = weeklyMAs(wkPts);
+    if (w.wk.length < 20) { P.weekly = { error: 'Médias semanais indisponíveis (histórico insuficiente). ' }; buildMA(P); return; }
+    P.weekly = w;
+    if (pm) MA_WEEKS.forEach(n => { if (w.avail[n]) P.maLines[n] = pm.pts.map((_, i) => w.ma[n][pm.first + i]); });
+    else { const times = P.st.pts.map(p => p[0]); MA_WEEKS.forEach(n => { if (w.avail[n]) P.maLines[n] = alignMA(w.wk, w.ma[n], times); }); }
+    buildMA(P);
   }
 
+  // ── desenho ──
   function draw(P, hover) {
     const st = P.st, c = P.canvas; if (!st) return;
     const wrap = c.parentElement, W = Math.max(280, wrap.clientWidth), H = W < 520 ? 230 : 290, dpr = window.devicePixelRatio || 1;
@@ -4304,11 +4343,11 @@ renderGloss();
     const ctx = c.getContext('2d'); ctx.setTransform(dpr, 0, 0, dpr, 0, 0); ctx.clearRect(0, 0, W, H);
     const padL = 58, padR = W >= 560 ? 92 : 10, padT = 10, padB = 24, pw = W - padL - padR, ph = H - padT - padB, n = st.n;
     let lo = Infinity, hi = -Infinity;
-    for (let i = 0; i < n; i++) { lo = Math.min(lo, st.y[i], st.fit[i] + EDGES[1] * st.sigma); hi = Math.max(hi, st.y[i], st.fit[i] + EDGES[5] * st.sigma); }
+    for (let i = 0; i < n; i++) { lo = Math.min(lo, st.y[i], st.ledge(1, i)); hi = Math.max(hi, st.y[i], st.ledge(5, i)); }
     const act = MA_WEEKS.filter(w => maOn[w] && P.maLines && P.maLines[w]);
     if (act.length) {                       // as médias entram na escala, mas no máximo 1,5× a amplitude de cada lado
       const span = hi - lo; let mlo = lo, mhi = hi;
-      act.forEach(w => P.maLines[w].forEach(v => { if (v !== null) { const l = Math.log(v); if (l < mlo) mlo = l; if (l > mhi) mhi = l; } }));
+      act.forEach(w => P.maLines[w].forEach(v => { if (v !== null && v !== undefined) { const l = Math.log(v); if (l < mlo) mlo = l; if (l > mhi) mhi = l; } }));
       lo = Math.max(mlo, lo - 1.5 * span); hi = Math.min(mhi, hi + 1.5 * span);
     }
     const pad = (hi - lo) * 0.06; lo -= pad; hi += pad;
@@ -4318,15 +4357,15 @@ renderGloss();
     ctx.save(); ctx.beginPath(); ctx.rect(padL, padT, pw, ph); ctx.clip();
     for (let k = 0; k < 6; k++) {
       ctx.beginPath();
-      for (let i = 0; i < n; i++) { const y = Y(st.fit[i] + EDGES[k + 1] * st.sigma); i ? ctx.lineTo(X(i), y) : ctx.moveTo(X(i), y); }
-      for (let i = n - 1; i >= 0; i--) ctx.lineTo(X(i), Y(st.fit[i] + EDGES[k] * st.sigma));
+      for (let i = 0; i < n; i++) { const y = Y(st.ledge(k + 1, i)); i ? ctx.lineTo(X(i), y) : ctx.moveTo(X(i), y); }
+      for (let i = n - 1; i >= 0; i--) ctx.lineTo(X(i), Y(st.ledge(k, i)));
       ctx.closePath(); ctx.globalAlpha = 0.30; ctx.fillStyle = ZONES[k].color; ctx.fill();
     }
     ctx.globalAlpha = 0.3; ctx.lineWidth = 0.8; ctx.strokeStyle = muted;
-    for (let k = 1; k <= 5; k++) { ctx.beginPath(); for (let i = 0; i < n; i++) { const y = Y(st.fit[i] + EDGES[k] * st.sigma); i ? ctx.lineTo(X(i), y) : ctx.moveTo(X(i), y); } ctx.stroke(); }
+    for (let k = 1; k <= 5; k++) { ctx.beginPath(); for (let i = 0; i < n; i++) { const y = Y(st.ledge(k, i)); i ? ctx.lineTo(X(i), y) : ctx.moveTo(X(i), y); } ctx.stroke(); }
     act.forEach(w => {
       const arr = P.maLines[w]; ctx.beginPath(); let go = false;
-      for (let i = 0; i < n; i++) { const v = arr[i]; if (v === null) { go = false; continue; } const x = X(i), y = Y(Math.log(v)); go ? ctx.lineTo(x, y) : ctx.moveTo(x, y); go = true; }
+      for (let i = 0; i < n; i++) { const v = arr[i]; if (v === null || v === undefined) { go = false; continue; } const x = X(i), y = Y(Math.log(v)); go ? ctx.lineTo(x, y) : ctx.moveTo(x, y); go = true; }
       ctx.globalAlpha = 0.95; ctx.strokeStyle = maStroke(w); ctx.lineWidth = 1.6; ctx.setLineDash(w === 300 ? [6, 4] : []); ctx.stroke(); ctx.setLineDash([]);
     });
     ctx.globalAlpha = 1; ctx.beginPath();
@@ -4337,12 +4376,12 @@ renderGloss();
     ctx.textAlign = 'center'; ctx.textBaseline = 'alphabetic';
     let lastM = -1; const marks = [];
     st.pts.forEach((p, i) => { const m = new Date(p[0]).getMonth(); if (m !== lastM) { lastM = m; marks.push(i); } });
-    const step = Math.max(1, Math.ceil(marks.length / (W < 520 ? 4 : 8)));
-    marks.forEach((i, j) => { if (j % step === 0 && i > 8) { const d = new Date(st.pts[i][0]); ctx.fillText(MES[d.getMonth()] + (d.getMonth() === 0 ? " '" + String(d.getFullYear()).slice(2) : ''), X(i), H - 7); } });
+    const longSpan = marks.length > 18, step = Math.max(1, Math.ceil(marks.length / (W < 520 ? 4 : 8)));
+    marks.forEach((i, j) => { if (j % step === 0 && i > Math.max(2, n * 0.02)) { const d = new Date(st.pts[i][0]); ctx.fillText(MES[d.getMonth()] + (longSpan || d.getMonth() === 0 ? " '" + String(d.getFullYear()).slice(2) : ''), X(i), H - 7); } });
     if (padR >= 80) {
       ctx.textAlign = 'left'; ctx.textBaseline = 'middle'; ctx.font = 'bold 10px "DM Mono", monospace';
       for (let k = 0; k < 6; k++) {
-        const y1 = clampY(Y(st.fit[n - 1] + EDGES[k] * st.sigma)), y2 = clampY(Y(st.fit[n - 1] + EDGES[k + 1] * st.sigma));
+        const y1 = clampY(Y(st.ledge(k, n - 1))), y2 = clampY(Y(st.ledge(k + 1, n - 1)));
         if (Math.abs(y1 - y2) < 8) continue;
         ctx.fillStyle = ZONES[k].color; ctx.fillText(ZONES[k].name, W - padR + 8, (y1 + y2) / 2);
       }
@@ -4351,7 +4390,7 @@ renderGloss();
     let ty = padT + 10, by = padT + ph - 10;
     act.forEach(w => {
       const arr = P.maLines[w]; let last = null;
-      for (let i = arr.length - 1; i >= 0; i--) if (arr[i] !== null) { last = arr[i]; break; }
+      for (let i = arr.length - 1; i >= 0; i--) if (arr[i] !== null && arr[i] !== undefined) { last = arr[i]; break; }
       if (last === null) return;
       const l = Math.log(last), out = l < lo ? 'below' : (l > hi ? 'above' : null);
       if (!out) return;
@@ -4368,11 +4407,20 @@ renderGloss();
   }
 
   function render(P, st, savedAt) {
-    const zn = ZONES[st.zi];
-    const dist = Math.abs(st.pct * 100) < 1 ? 'em linha com a tendência' : pt(Math.abs(st.pct * 100), 0) + '% ' + (st.pct < 0 ? 'abaixo' : 'acima') + ' da tendência';
+    const zn = ZONES[st.zi], l = st.n - 1;
+    let dist, msg;
+    if (st.mode === 'pct') {
+      const yrs = st.years >= 4.9 ? '5 anos' : pt(st.years, 1) + ' anos';
+      dist = 'percentil ' + Math.round(st.pctile) + ' (' + yrs + ')';
+      msg = 'Percentil ' + Math.round(st.pctile) + ' do preço nos últimos ' + yrs + ' (' + st.win + ' semanas), medido face à média das MA de ' + st.S.join(' e ') + ' semanas · referência hoje: ' + fmtP(st.ref)
+          + (st.years < 4.9 ? ' · janela mais curta que 5 anos: é o máximo de histórico disponível' : '');
+    } else {
+      dist = Math.abs(st.pct * 100) < 1 ? 'em linha com a tendência' : pt(Math.abs(st.pct * 100), 0) + '% ' + (st.pct < 0 ? 'abaixo' : 'acima') + ' da tendência';
+      msg = (P.fallback ? 'Método de 12 meses — ' + P.fallback + '. ' : '') + 'Tendência dos últimos 12 meses: ' + (st.trend >= 0 ? '+' : '−') + pt(Math.abs(st.trend * 100), 0) + '% ao ano · variação típica à volta da tendência: ±' + pt((Math.exp(st.sigma) - 1) * 100, 0) + '%';
+    }
     P.badge.textContent = zn.name.toUpperCase() + ' · ' + dist;
     P.badge.style.cssText = 'color:' + zn.color + ';border-color:' + zn.color + ';background:' + zn.color + '1f';
-    const f = Math.max(0, Math.min(1, (st.z - EDGES[st.zi]) / (EDGES[st.zi + 1] - EDGES[st.zi])));
+    const lo = st.ledge(st.zi, l), hi = st.ledge(st.zi + 1, l), f = Math.max(0, Math.min(1, (st.y[l] - lo) / (hi - lo)));
     P.marker.style.left = ((st.zi + f) / 6 * 100) + '%'; P.marker.style.display = 'block';
     P.gauge.querySelectorAll('span').forEach((s, i) => s.classList.toggle('on', i === st.zi));
     const R = zoneRanges(st);
@@ -4382,7 +4430,7 @@ renderGloss();
     }).join('');
     P.canvas.style.display = 'block'; P.tip.style.display = 'none';
     draw(P, null);
-    P.msg.textContent = 'Tendência dos últimos 12 meses: ' + (st.trend >= 0 ? '+' : '−') + pt(Math.abs(st.trend * 100), 0) + '% ao ano · variação típica à volta da tendência: ±' + pt((Math.exp(st.sigma) - 1) * 100, 0) + '%' + (savedAt ? ' · dados guardados de ' + dstr(savedAt) : '');
+    P.msg.textContent = msg + (savedAt ? ' · dados guardados de ' + dstr(savedAt) : '');
   }
 
   function showError(P, e) {
@@ -4390,20 +4438,27 @@ renderGloss();
     P.gauge.querySelectorAll('span').forEach(s => s.classList.remove('on'));
     P.badge.textContent = 'sem dados'; P.badge.style.cssText = ''; P.msg.textContent = '';
     const t = document.createElement('span'); t.textContent = (e && e.userMsg) ? e.userMsg : 'Não foi possível calcular as zonas agora. ';
-    const b = document.createElement('button'); b.className = 'zp-retry'; b.textContent = 'Tentar de novo'; b.onclick = () => load(P, true);
+    const b = document.createElement('button'); b.className = 'zp-retry'; b.textContent = 'Tentar de novo'; b.onclick = () => loadPanel(P, true);
     P.msg.appendChild(t); P.msg.appendChild(b);
   }
 
-  async function load(P, force) {
+  async function loadPanel(P, force) {
     const token = ++P.token, sym = P.symbol;
-    P.weekly = null; P.maLines = {};
+    P.weekly = null; P.maLines = {}; P.fallback = '';
     P.sym.textContent = labelOf(P.kind, sym); P.badge.textContent = 'a carregar…'; P.badge.style.cssText = ''; P.msg.textContent = 'A carregar histórico…';
-    try {
+    buildMA(P);
+    let wkPts = null, wkErr = null;
+    try { wkPts = await getWeekly(P.kind, sym, force); } catch (e) { wkErr = e; }
+    if (token !== P.token) return;
+    const pm = wkPts ? pctModel(wkPts) : null;
+    if (pm) { P.st = pm; setWeekly(P, wkPts, null, pm); render(P, pm, null); return; }          // método principal: percentis de 5 anos
+    P.fallback = wkPts ? 'só há ' + wkPts.length + ' semanas de histórico (o método de 5 anos precisa de pelo menos 303, cerca de 6 anos)' : 'o histórico semanal não está disponível';
+    try {                                                                                        // método de reserva: 12 meses
       const h = await getHistory(P.kind, sym, force);
       if (token !== P.token) return;
       const st = zoneStats(h.points, CFG[P.kind].perYear);
       if (!st) throw err('Não há histórico suficiente para calcular as zonas deste activo. ');
-      P.st = st; render(P, st, h.savedAt); loadWeekly(P, token, sym);
+      P.st = st; setWeekly(P, wkPts, wkErr, null); render(P, st, h.savedAt);
     } catch (e) { if (token === P.token) showError(P, e); }
   }
 
@@ -4411,7 +4466,7 @@ renderGloss();
     const P = panels[kind]; if (!P) return;
     P.symbol = symbol; P.sym.textContent = labelOf(kind, symbol);
     if (!P.visible) return;
-    clearTimeout(P.timer); P.timer = setTimeout(() => load(P, false), 350);
+    clearTimeout(P.timer); P.timer = setTimeout(() => loadPanel(P, false), 350);
   }
 
   function wrapFn(name, kind) {
@@ -4421,9 +4476,9 @@ renderGloss();
 
   function init() {
     document.querySelectorAll('.zp').forEach(el => {
-      const kind = el.dataset.kind, P = { kind, el, symbol: CFG[kind].def, token: 0, visible: false, st: null, timer: null, geom: null };
+      const kind = el.dataset.kind, P = { kind, el, symbol: CFG[kind].def, token: 0, visible: false, st: null, timer: null, geom: null, weekly: null, maLines: {}, fallback: '' };
       P.canvas = el.querySelector('.zp-canvas'); P.tip = el.querySelector('.zp-tip'); P.badge = el.querySelector('.zp-badge');
-      P.sym = el.querySelector('.zp-sym'); P.msg = el.querySelector('.zp-msg'); P.gauge = el.querySelector('.zp-gauge'); P.ranges = el.querySelector('.zp-ranges'); P.maBox = el.querySelector('.zp-ma'); P.weekly = null; P.maLines = {};
+      P.sym = el.querySelector('.zp-sym'); P.msg = el.querySelector('.zp-msg'); P.gauge = el.querySelector('.zp-gauge'); P.ranges = el.querySelector('.zp-ranges'); P.maBox = el.querySelector('.zp-ma');
       ZONES.forEach(zn => { const s = document.createElement('span'); s.textContent = zn.name; s.style.background = zn.color; P.gauge.appendChild(s); });
       P.marker = document.createElement('i'); P.marker.className = 'zp-marker'; P.marker.style.display = 'none'; P.gauge.appendChild(P.marker);
       const leave = () => { P.tip.style.display = 'none'; draw(P, null); };
@@ -4433,10 +4488,10 @@ renderGloss();
         const i = Math.round(((px - g.padL) / g.pw) * (g.n - 1));
         if (i < 0 || i >= g.n) return leave();
         draw(P, i);
-        const z = (P.st.y[i] - P.st.fit[i]) / P.st.sigma, zz = ZONES[zoneOf(z)];
-        P.tip.style.display = 'block';
+        const zz = ZONES[zoneAt(P.st, i)];
         let extra = '';
         MA_WEEKS.forEach(w => { const v = P.maLines && P.maLines[w] && maOn[w] ? P.maLines[w][i] : null; if (v !== null && v !== undefined) extra += ' <span style="color:' + maStroke(w) + '">MA' + w + ' ' + fmtP(v) + '</span>'; });
+        P.tip.style.display = 'block';
         P.tip.innerHTML = dstr(P.st.pts[i][0]) + ' · <b>' + fmtP(P.st.pts[i][1]) + '</b> · <span style="color:' + zz.color + '">' + zz.name + '</span>' + (extra ? '<br>' + extra.trim() : '');
       };
       P.canvas.addEventListener('mousemove', move); P.canvas.addEventListener('mouseleave', leave);
@@ -4444,7 +4499,7 @@ renderGloss();
       P.sym.textContent = labelOf(kind, P.symbol); panels[kind] = P;
     });
     wrapFn('showChart', 'crypto'); wrapFn('showChartS', 'stock'); wrapFn('showChartE', 'etf');
-    const vis = (P) => { if (!P.visible) { P.visible = true; load(P, false); } };
+    const vis = (P) => { if (!P.visible) { P.visible = true; loadPanel(P, false); } };
     if ('IntersectionObserver' in window) {
       const io = new IntersectionObserver((es) => es.forEach(en => { if (en.isIntersecting) vis(panels[en.target.dataset.kind]); }), { rootMargin: '200px' });
       Object.keys(panels).forEach(k => io.observe(panels[k].el));

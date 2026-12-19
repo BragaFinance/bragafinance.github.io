@@ -3506,7 +3506,7 @@ renderGloss();
 <!-- FOOTER -->
 <footer>
   <div class="footer-logo">BragaFinance</div>
-  <div class="footer-copy">© 2026 Braga Finance · Conteúdo educativo, não constitui aconselhamento financeiro.<span style="opacity:.45"> · v-N</span></div>
+  <div class="footer-copy">© 2026 Braga Finance · Conteúdo educativo, não constitui aconselhamento financeiro.<span style="opacity:.45"> · v-O</span></div>
   <div class="footer-links">
     <a href="https://t.me/+dm0Hug3qgcAzODA0" target="_blank">Telegram</a>
     <a href="https://discord.gg/HsgbC7AES4" target="_blank">Discord</a>
@@ -3646,13 +3646,33 @@ renderGloss();
     if (t) t.textContent = new Date().toLocaleTimeString('pt-PT', {timeZone:'Europe/Lisbon'});
   }
 
+  // ── Porteiro dos pedidos ao proxy gratuito ──
+  // O serviço gratuito (allorigins) aceita cerca de 20 pedidos por minuto. As linhas de preços e as zonas de preço
+  // partilham essa cota: as zonas têm prioridade e as linhas usam o que sobra (por isso os preços enchem aos poucos).
+  const ProxyGate = (() => {
+    const LIMIT = 18, RESERVE = 5, WINDOW = 60000, stamps = [], waiters = [];   // RESERVE = vagas por minuto que as linhas de preços não podem usar (ficam para as zonas)
+    let timer = null;
+    function pump() {
+      const now = Date.now();
+      while (stamps.length && now - stamps[0] >= WINDOW) stamps.shift();
+      for (;;) {
+        let bi = -1;
+        waiters.forEach((w, i) => { if (stamps.length < (w.pri > 0 ? LIMIT : LIMIT - RESERVE) && (bi < 0 || w.pri > waiters[bi].pri)) bi = i; });
+        if (bi < 0) break;
+        const w = waiters.splice(bi, 1)[0]; stamps.push(now); w.resolve();
+      }
+      if (waiters.length && !timer) timer = setTimeout(() => { timer = null; pump(); }, Math.max(200, WINDOW - (now - stamps[0]) + 25));
+    }
+    return { acquire(pri) { return new Promise(res => { waiters.push({ pri: pri || 0, resolve: res }); pump(); }); } };
+  })();
+
   // ── STOCKS with EUR ──
   async function fetchStockPrice(row) {
     try {
       const ticker=row.dataset.ticker;
       const url=`https://query1.finance.yahoo.com/v8/finance/chart/${ticker}?interval=1d&range=2d`;
       const proxy=`https://api.allorigins.win/get?url=${encodeURIComponent(url)}`;
-      const res=await fetch(proxy,{signal:(typeof AbortSignal!=='undefined'&&AbortSignal.timeout)?AbortSignal.timeout(8000):undefined});
+      if(typeof ProxyGate!=='undefined')await ProxyGate.acquire(0);const res=await fetch(proxy,{signal:(typeof AbortSignal!=='undefined'&&AbortSignal.timeout)?AbortSignal.timeout(8000):undefined});
       const meta=JSON.parse((await res.json()).contents).chart.result[0].meta;
       const price=meta.regularMarketPrice;
       const change=((price-meta.chartPreviousClose)/meta.chartPreviousClose)*100;
@@ -3761,7 +3781,7 @@ renderGloss();
   }
   async function refreshStocks() {
     if (document.visibilityState === 'hidden') return;
-    if (stocksBusy && Date.now() - stocksStart < 180000) return;   // não empilha pedidos, mas nunca fica preso para sempre
+    if (stocksBusy && Date.now() - stocksStart < 600000) return;   // não empilha pedidos, mas nunca fica preso para sempre
     stocksBusy = true; stocksStart = Date.now();
     setStockStatus('a carregar preços…');
     try { await fetchAllStocks(); } finally { stocksBusy = false; updateStockStatus(); }
@@ -4224,6 +4244,7 @@ renderGloss();
     return res.timestamp.map((t, i) => [t * 1000, cl[i]]).filter(p => typeof p[1] === 'number' && p[1] > 0);
   }
   const proxyUrl = () => (typeof BF_PROXY !== 'undefined' && BF_PROXY) ? BF_PROXY.replace(/\/$/, '') : '';
+  const gate = () => (typeof ProxyGate !== 'undefined' ? ProxyGate.acquire(10) : Promise.resolve());   // as zonas passam à frente das linhas de preços
 
   async function yahooHistory(sym) {
     const proxy = proxyUrl();
@@ -4235,7 +4256,7 @@ renderGloss();
     }
     try {
       const yurl = 'https://query1.finance.yahoo.com/v8/finance/chart/' + encodeURIComponent(sym) + '?interval=1d&range=1y';
-      const r = await fetch('https://api.allorigins.win/get?url=' + encodeURIComponent(yurl), { signal: sig(15000) });
+      await gate(); const r = await fetch('https://api.allorigins.win/get?url=' + encodeURIComponent(yurl), { signal: sig(15000) });
       if (!r.ok) throw 0;
       return yahooPts(JSON.parse((await r.json()).contents).chart.result[0]);
     } catch (e) { throw err('Não foi possível obter o histórico agora (fonte gratuita instável). '); }
@@ -4279,7 +4300,7 @@ renderGloss();
     }
     try {
       const yurl = 'https://query1.finance.yahoo.com/v8/finance/chart/' + encodeURIComponent(sym) + '?interval=1wk&range=max';
-      const r = await fetch('https://api.allorigins.win/get?url=' + encodeURIComponent(yurl), { signal: sig(20000) });
+      await gate(); const r = await fetch('https://api.allorigins.win/get?url=' + encodeURIComponent(yurl), { signal: sig(20000) });
       if (!r.ok) throw 0;
       return yahooPts(JSON.parse((await r.json()).contents).chart.result[0]).slice(-800);
     } catch (e) { throw err('Histórico semanal indisponível agora (fonte gratuita instável). '); }
@@ -4307,7 +4328,7 @@ renderGloss();
     }
     try {
       const yurl = 'https://query1.finance.yahoo.com/v8/finance/chart/' + encodeURIComponent(sym) + '?interval=1d&range=10y';
-      const r = await fetch('https://api.allorigins.win/get?url=' + encodeURIComponent(yurl), { signal: sig(25000) });
+      await gate(); const r = await fetch('https://api.allorigins.win/get?url=' + encodeURIComponent(yurl), { signal: sig(25000) });
       if (!r.ok) throw 0;
       return yahooPts(JSON.parse((await r.json()).contents).chart.result[0]).slice(-1700);
     } catch (e) { throw err('Histórico diário indisponível agora (fonte gratuita instável). '); }
@@ -4480,7 +4501,7 @@ renderGloss();
   async function loadPanel(P, force) {
     const token = ++P.token, sym = P.symbol, U = CFG[P.kind];
     P.weekly = null; P.maLines = {}; P.fallback = '';
-    P.sym.textContent = labelOf(P.kind, sym); P.badge.textContent = 'a carregar…'; P.badge.style.cssText = ''; P.msg.textContent = 'A carregar histórico…';
+    P.sym.textContent = labelOf(P.kind, sym); P.badge.textContent = 'a carregar…'; P.badge.style.cssText = ''; P.msg.textContent = 'A carregar histórico…' + (U.unit === 'dias' ? ' (nas ações e ETF a fonte gratuita pode demorar um pouco)' : '');
     buildMA(P);
     let pts = null, serErr = null;
     try { pts = await getSeries(P.kind, sym, force); } catch (e) { serErr = e; }

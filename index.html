@@ -743,6 +743,7 @@
     .fv-in:focus, .fv-thr:focus { border-color:var(--gold); }
     .fv-rule { display:flex; align-items:center; gap:.35rem; font-size:.72rem; color:var(--muted); }
     .fv-thr { padding:.5rem .45rem; text-align:center; }
+    .fv-gl { color:var(--gold); text-decoration:none; border-bottom:1px dotted var(--gold); font-size:.58rem; white-space:nowrap; }
     .fv-more { margin-top:1rem; font-size:.68rem; color:var(--muted); }
     .fv-more summary { cursor:pointer; color:var(--gold); }
     .fv-more p { margin-top:.6rem; line-height:1.85; }
@@ -2721,6 +2722,7 @@
       <details class="fv-more"><summary>Como interpretar</summary>
         <p>Cada critério com valor conta como cumprido ou não cumprido face ao limite. Os critérios que deixares em branco <b>não entram na conta</b> (útil quando um rácio não se aplica ao tipo de empresa). Com 4 ou mais critérios preenchidos, a leitura é <b>forte</b> (80% ou mais cumpridos), <b>mista</b> (50% a 79%) ou <b>fraca</b> (menos de 50%).</p>
         <p>O cruzamento com a zona de preço junta duas perguntas diferentes: <i>o preço está baixo ou alto face ao seu próprio histórico?</i> (zona) e <i>a empresa tem qualidade?</i> (fundamentos). Preço baixo com fundamentos fracos é o caso clássico de “barato por um motivo”.</p>
+        <p>Não conheces um termo? Clica em <b>ver no glossário</b> junto a cada critério: abre o significado na secção Glossário, no fim da página.</p>
         <p>Os limites vêm de regras de triagem comuns e são só um ponto de partida. Compara sempre com empresas do mesmo sector e olha para a evolução ao longo de vários anos, não para um número isolado. Nos ETF estes rácios não se aplicam directamente, porque são medidas de empresas.</p>
       </details>
     </div>
@@ -3436,7 +3438,7 @@
 
 
 <!-- GLOSSÁRIO -->
-<section style="padding:5rem 4rem;border-bottom:1px solid var(--border);background:var(--dark);">
+<section id="glossario" style="padding:5rem 4rem;border-bottom:1px solid var(--border);background:var(--dark);">
   <div class="section-tag">// Glossário</div>
   <h2>Termos de<br/><em>Investimento</em></h2>
   <p class="section-desc">Aprende o significado dos principais termos financeiros e cripto.</p>
@@ -3456,6 +3458,7 @@
     <button onclick="filterGlossTab('cripto',this)" style="font-family:'DM Mono',monospace;font-size:.62rem;padding:.35rem .9rem;background:transparent;color:var(--muted);border:1px solid var(--border);cursor:pointer;border-radius:2px;">Cripto</button>
     <button onclick="filterGlossTab('defi',this)" style="font-family:'DM Mono',monospace;font-size:.62rem;padding:.35rem .9rem;background:transparent;color:var(--muted);border:1px solid var(--border);cursor:pointer;border-radius:2px;">DeFi</button>
     <button onclick="filterGlossTab('trading',this)" style="font-family:'DM Mono',monospace;font-size:.62rem;padding:.35rem .9rem;background:transparent;color:var(--muted);border:1px solid var(--border);cursor:pointer;border-radius:2px;">Trading</button>
+    <button onclick="filterGlossTab('fundamentos',this)" style="font-family:'DM Mono',monospace;font-size:.62rem;padding:.35rem .9rem;background:transparent;color:var(--muted);border:1px solid var(--border);cursor:pointer;border-radius:2px;">Fundamentos</button>
   </div>
 
   <div id="gloss-grid" style="display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--border);" class="reveal"></div>
@@ -3475,7 +3478,7 @@ const glossTerms = [
   {cat:'basico', term:'Volatilidade', color:'#22c55e', def:'Medida das variações de preço de um activo. Alta volatilidade = maior risco e maior potencial de ganho.'},
   {cat:'basico', term:'Bull Market', color:'#22c55e', def:'Mercado em alta — período de subida prolongada dos preços. O oposto de Bear Market.'},
   {cat:'basico', term:'Bear Market', color:'#22c55e', def:'Mercado em baixa — queda de 20% ou mais face aos máximos recentes. Período de pessimismo generalizado.'},
-  {cat:'basico', term:'P/E Ratio', color:'#22c55e', def:'Price-to-Earnings — Rácio preço/lucro. Indica quantas vezes o mercado está a pagar pelos lucros de uma empresa.'},
+  {cat:'fundamentos', term:'P/E (Price-to-Earnings)', color:'#06b6d4', def:'Preço da ação ÷ lucro por ação. Diz quantos euros pagas por cada euro de lucro anual da empresa. Um P/E alto costuma significar expectativa de crescimento forte; um P/E baixo tanto pode ser uma ação barata como um negócio em dificuldades. Compara sempre com o sector e com o histórico da própria empresa. Se a empresa tem prejuízo, o P/E não faz sentido.'},
   {cat:'basico', term:'Dividendo', color:'#22c55e', def:'Parte dos lucros distribuída pela empresa aos accionistas. Fonte de rendimento passivo em acções.'},
   // CRIPTO
   {cat:'cripto', term:'Bitcoin (BTC)', color:'#F7931A', def:'Primeira criptomoeda descentralizada, criada em 2009 por Satoshi Nakamoto. Reserva de valor digital com oferta máxima de 21 milhões.'},
@@ -3510,6 +3513,31 @@ const glossTerms = [
   {cat:'trading', term:'Short', color:'#3B82F6', def:'Posição que lucra quando o preço cai. Vender activos emprestados esperando comprar mais barato depois.'},
   {cat:'trading', term:'Liquidação', color:'#3B82F6', def:'Fecho forçado de uma posição alavancada quando as perdas atingem o limite máximo. Resulta em perda total da margem.'},
   {cat:'trading', term:'DYOR', color:'#3B82F6', def:'Do Your Own Research — Faz a tua própria pesquisa. Nunca investires baseado apenas em dicas de terceiros.'},
+  // ── Fundamentos (os termos da aba Fundamentos) ──
+  {cat:'fundamentos', term:'EPS (lucro por ação)', color:'#06b6d4', def:'Lucro líquido ÷ número de ações. É o lucro que cabe a cada ação e a base do P/E. O que mais interessa é a sua evolução ao longo de vários anos.'},
+  {cat:'fundamentos', term:'Crescimento do lucro por ação', color:'#06b6d4', def:'Velocidade média a que o lucro por ação cresceu nos últimos anos (o CAGR do EPS). Procura crescimento consistente ano após ano, e não um pico isolado seguido de estagnação.'},
+  {cat:'fundamentos', term:'CAGR (crescimento anual composto)', color:'#06b6d4', def:'Ritmo constante de crescimento anual que levaria do valor inicial ao valor final de um período. Alisa os altos e baixos e permite comparar períodos diferentes. Exemplo: um lucro que passa de 100 para 150 em 5 anos tem um CAGR de cerca de 8,4% ao ano.'},
+  {cat:'fundamentos', term:'ROE (Return on Equity)', color:'#06b6d4', def:'Lucro líquido ÷ capital próprio. Mede quanto lucro a empresa gera com o dinheiro dos accionistas. Um ROE alto e consistente indica boa gestão do capital; um ROE em queda durante vários anos é um aviso. Atenção: pode ficar inflacionado por muita dívida ou por capital próprio muito pequeno, por isso vê-o junto com o rácio de dívida.'},
+  {cat:'fundamentos', term:'ROIC (retorno do capital investido)', color:'#06b6d4', def:'Lucro operacional depois de impostos ÷ capital investido (capital próprio mais dívida). Mede o retorno de todo o dinheiro aplicado no negócio, incluindo o financiado por dívida. Se for superior ao custo desse capital, a empresa está a criar valor.'},
+  {cat:'fundamentos', term:'Capital próprio (equity)', color:'#06b6d4', def:'O que sobra para os accionistas depois de pagas todas as dívidas: activos menos passivos. Também se chama património líquido. Quando é negativo, rácios como o ROE e o D/E deixam de ser interpretáveis.'},
+  {cat:'fundamentos', term:'Dívida / Capital próprio (D/E)', color:'#06b6d4', def:'Dívida total ÷ capital próprio. Mostra quanto a empresa deve face ao que realmente tem. Dívida alta não é automaticamente má em fases de expansão, mas pesa quando os juros sobem ou a economia trava. Varia muito por sector: bancos, imobiliárias e utilities têm naturalmente valores mais altos.'},
+  {cat:'fundamentos', term:'EBIT', color:'#06b6d4', def:'Resultado operacional: lucro antes de juros e impostos. Mostra quanto o negócio rende só com a sua actividade, antes do custo da dívida e do imposto.'},
+  {cat:'fundamentos', term:'EBITDA', color:'#06b6d4', def:'EBIT mais as depreciações e amortizações (lucro antes de juros, impostos, depreciações e amortizações). Aproxima a capacidade de gerar caixa da actividade, mas ignora o gasto necessário para manter os equipamentos, por isso não substitui o cash flow livre.'},
+  {cat:'fundamentos', term:'Margem EBIT', color:'#06b6d4', def:'EBIT ÷ vendas. Quanto de cada euro vendido sobra como resultado operacional. Mede a eficiência do negócio; compara com empresas do mesmo sector e vê se está a subir ou a descer.'},
+  {cat:'fundamentos', term:'Margem bruta', color:'#06b6d4', def:'(Vendas − custo das vendas) ÷ vendas. Quanto sobra de cada euro vendido depois dos custos directos de produzir ou entregar o produto. Margens altas e estáveis sugerem poder de fixação de preços. Não se aplica bem a bancos e seguradoras.'},
+  {cat:'fundamentos', term:'Margem líquida', color:'#06b6d4', def:'Lucro líquido ÷ vendas. Quanto de cada euro vendido chega ao resultado final, depois de todos os custos, juros e impostos. Margens a encolher ao longo do tempo significam que o negócio trabalha mais para ganhar menos.'},
+  {cat:'fundamentos', term:'Dívida líquida', color:'#06b6d4', def:'Dívida total menos o dinheiro em caixa. Mostra a dívida que realmente ficaria se a empresa usasse o que tem em caixa para pagar.'},
+  {cat:'fundamentos', term:'Dívida líquida / EBITDA', color:'#06b6d4', def:'Dívida líquida ÷ EBITDA. Dá uma ideia de quantos anos de EBITDA seriam precisos para pagar a dívida líquida: valores mais baixos significam menos aperto. Avalia por sector, pela estabilidade do negócio e pelo custo da dívida.'},
+  {cat:'fundamentos', term:'Cash flow livre (FCF)', color:'#06b6d4', def:'Dinheiro que sobra depois de pagar as despesas da actividade e o investimento necessário no negócio. É o que permite pagar dividendos, recomprar ações e aguentar crises. É mais difícil de maquilhar do que o lucro contabilístico.'},
+  {cat:'fundamentos', term:'Capitalização bolsista', color:'#06b6d4', def:'Preço da ação × número de ações em circulação: o valor total da empresa em bolsa. Serve para comparar o tamanho das empresas e é o denominador de indicadores como o FCF yield.'},
+  {cat:'fundamentos', term:'FCF yield', color:'#06b6d4', def:'Cash flow livre ÷ capitalização bolsista (× 100). Quanto cash flow livre a empresa gera por cada euro do seu valor em bolsa. Mais alto costuma ser melhor, mas valores muito altos podem indicar que o mercado espera problemas futuros.'},
+  {cat:'fundamentos', term:'Liquidez corrente', color:'#06b6d4', def:'Activo corrente ÷ passivo corrente. Mede a capacidade de pagar as dívidas de curto prazo (até um ano) com os activos de curto prazo. Valores abaixo de 1 merecem atenção; o que é normal depende do sector e do modelo de negócio.'},
+  {cat:'fundamentos', term:'Crescimento da receita', color:'#06b6d4', def:'Variação das vendas de um ano para o outro. Mostra se a procura está a aumentar ou a esmorecer em silêncio. Uma empresa lucrativa que não cresce vai-se tornando irrelevante.'},
+  {cat:'fundamentos', term:'Armadilha de valor (value trap)', color:'#06b6d4', def:'Ação que parece barata (preço baixo, P/E baixo) mas está barata por um bom motivo: negócio em declínio, dívida excessiva ou margens a encolher. O preço baixo não compensa fundamentos fracos.'},
+  {cat:'fundamentos', term:'Triagem (screening)', color:'#06b6d4', def:'Filtro rápido com regras simples para decidir que empresas merecem uma análise mais profunda. Não substitui a análise completa, e as regras variam de sector para sector.'},
+  {cat:'fundamentos', term:'Percentil', color:'#06b6d4', def:'Posição de um valor numa lista ordenada: estar no percentil 20 significa que 20% dos valores do período foram mais baixos. Nas zonas de preço, Saldos (abaixo do percentil 10) é um nível de preço que só se viu em cerca de 10% do tempo.'},
+  {cat:'fundamentos', term:'Média móvel (MA)', color:'#06b6d4', def:'Média dos preços de fecho dos últimos N períodos (dias ou semanas), recalculada a cada período. Alisa o ruído e mostra a tendência de fundo. Nas ações e ETF a app usa médias de 50, 100, 200 e 300 dias; nas cripto, de semanas.'},
+  {cat:'fundamentos', term:'Zonas de preço', color:'#06b6d4', def:'Classificação do preço actual face ao seu histórico (Saldos, Muito barato, Barato, Certo, Caro, Muito caro), com base nos percentis de 5 anos do preço face às médias longas. Mede onde o preço está e não o valor da empresa: um preço baixo pode continuar a cair.'},
 ];
 
 let currentTab = 'all';
@@ -3620,7 +3648,7 @@ renderGloss();
 <!-- FOOTER -->
 <footer>
   <div class="footer-logo">BragaFinance</div>
-  <div class="footer-copy">© 2026 Braga Finance · Conteúdo educativo, não constitui aconselhamento financeiro.<span style="opacity:.45"> · v-S</span></div>
+  <div class="footer-copy">© 2026 Braga Finance · Conteúdo educativo, não constitui aconselhamento financeiro.<span style="opacity:.45"> · v-T</span></div>
   <div class="footer-links">
     <a href="https://t.me/+dm0Hug3qgcAzODA0" target="_blank">Telegram</a>
     <a href="https://discord.gg/HsgbC7AES4" target="_blank">Discord</a>
@@ -4705,6 +4733,8 @@ renderGloss();
     { id: 'nm',  n: 'Margem líquida',                            u: '%', note: 'Quanto de cada € vendido vira lucro final. Compara com empresas semelhantes.' },
     { id: 'rg',  n: 'Crescimento da receita',                    u: '%', note: 'Procura crescimento consistente ano após ano, não um pico isolado.' }
   ];
+  const GMAP = { pe: 'P/E', roic: 'ROIC', de: 'D/E', eps: 'lucro por ação', roe: 'ROE', ebit: 'Margem EBIT', gm: 'Margem bruta', nd: 'Dívida líquida / EBITDA', fcf: 'FCF yield', cr: 'Liquidez corrente', nm: 'Margem líquida', rg: 'Crescimento da receita' };
+  const GL = (id) => ' <a class="fv-gl" href="#glossario" data-g="' + GMAP[id] + '">ver no glossário</a>';
   const ZN = ['Saldos', 'Muito barato', 'Barato', 'Certo', 'Caro', 'Muito caro'];
   const TONE = { good: '#22c55e', neutral: '#facc15', warn: '#fb923c', bad: '#ef4444' };
   const LVL = { forte: 'Fundamentos fortes', misto: 'Fundamentos mistos', fraco: 'Fundamentos fracos' };
@@ -4756,10 +4786,10 @@ renderGloss();
   const rowsEl = $('fv-rows'), ctxEl = $('fv-ctx');
   if (!rowsEl) return;
 
-  rowsEl.innerHTML = CRIT.map(c => '<div class="fv-row" data-id="' + c.id + '"><div class="fv-name"><b>' + c.n + '</b><span>' + c.h + '</span></div>'
+  rowsEl.innerHTML = CRIT.map(c => '<div class="fv-row" data-id="' + c.id + '"><div class="fv-name"><b>' + c.n + '</b><span>' + c.h + GL(c.id) + '</span></div>'
     + '<div><input class="fv-in" data-v="' + c.id + '" inputmode="decimal" autocomplete="off" placeholder="valor" aria-label="' + c.n + ' — valor"></div>'
     + '<div class="fv-rule"><span>' + (c.op === '<' ? 'abaixo de' : 'acima de') + '</span><input class="fv-thr" data-t="' + c.id + '" inputmode="decimal" autocomplete="off" value="' + c.thr + '" aria-label="' + c.n + ' — limite"><span>' + (c.u === '%' ? '%' : 'x') + '</span></div></div>').join('');
-  ctxEl.innerHTML = CTX.map(c => '<div class="fv-ctxrow"><div class="fv-name"><b>' + c.n + '</b></div><div><input class="fv-in" data-c="' + c.id + '" inputmode="decimal" autocomplete="off" placeholder="valor" aria-label="' + c.n + '"></div></div>').join('');
+  ctxEl.innerHTML = CTX.map(c => '<div class="fv-ctxrow"><div class="fv-name"><b>' + c.n + '</b><span>' + GL(c.id).trim() + '</span></div><div><input class="fv-in" data-c="' + c.id + '" inputmode="decimal" autocomplete="off" placeholder="valor" aria-label="' + c.n + '"></div></div>').join('');
 
   const vals = () => { const o = {}; rowsEl.querySelectorAll('[data-v]').forEach(i => { o[i.dataset.v] = i.value; }); return o; };
   const thrs = () => { const o = {}; rowsEl.querySelectorAll('[data-t]').forEach(i => { o[i.dataset.t] = i.value; }); return o; };
@@ -4794,6 +4824,14 @@ renderGloss();
     else note.textContent = 'O painel das ações ainda não tem uma zona (a carregar ou sem dados). Escolhe a zona à mão.';
     render();
   };
+  document.getElementById('fundamentos').addEventListener('click', (ev) => {
+    const a = ev.target.closest && ev.target.closest('a.fv-gl'); if (!a) return;
+    ev.preventDefault();
+    const s = document.getElementById('gloss-search'), first = document.querySelector('#gloss-tabs button');
+    if (!s || !first || typeof filterGlossTab !== 'function') return;
+    filterGlossTab('all', first); s.value = a.dataset.g; filterGloss();
+    document.getElementById('glossario').scrollIntoView({ behavior: 'smooth' });
+  });
   render();
 })();
 </script>
